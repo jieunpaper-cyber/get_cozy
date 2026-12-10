@@ -1,0 +1,520 @@
+/* =========================================================
+   responsive.css
+   ---------------------------------------------------------
+   화면 크기에 따라 "배치"가 바뀌는 부분만 모아 둔 파일입니다.
+   (글자 크기·간격 값 자체는 variables.css에서 자동으로 바뀜)
+
+   - Tablet : 768px ~ 1199px  (시안 768px)
+   - Mobile : ~ 767px          (시안 390px)
+
+   ✏️ 기준점을 바꾸고 싶다면 variables.css의 @media 값과
+      main.js의 Swiper breakpoints 값도 함께 바꿔 주세요.
+   ========================================================= */
+
+
+/* =========================================================
+   TABLET (768px ~ 1199px)
+   ========================================================= */
+@media (max-width: 1199px) {
+
+  /* --- 메인 배너 : 텍스트 위 / 이미지 아래 --------------- */
+  .hero__inner {
+    grid-template-columns: 1fr;
+    padding-block: var(--space-48);
+  }
+
+  .hero__text {
+    padding-inline: 1.375rem; /* 시안 기준 텍스트가 22px 안쪽에서 시작 */
+  }
+
+  .hero__title {
+    margin-top: var(--space-40);
+  }
+
+  .hero__subtitle {
+    margin-top: var(--space-40);
+  }
+
+  .hero__desc {
+    margin-top: var(--space-32);
+  }
+
+  .hero__caption {
+    margin-top: var(--space-32);
+  }
+
+  /* 정사각형 이미지 박스 (604px) */
+  .hero__visual {
+    width: 100%;
+    max-width: 37.75rem;
+    margin: var(--space-56) auto 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* --- 섹션 라벨은 조금 작게 ---------------------------- */
+  .section-label {
+    font-size: var(--font-body-sm);
+  }
+
+  /* --- 브랜드 스토리 ------------------------------------ */
+  .brand-story {
+    padding-block: var(--space-48);
+  }
+
+  /* 띠 배너가 가로 전체를 채우고 글자는 가운데 정렬 */
+  .tape-banner {
+    display: block;
+    margin-top: var(--space-64);
+    margin-inline: 0.6875rem;
+    padding: var(--space-20);
+    text-align: center;
+  }
+
+  .story-list {
+    margin-top: var(--space-56);
+  }
+
+  .story-item__title {
+    font-size: var(--font-h3);
+  }
+
+  /* --- 상품 카드 : 2열 ---------------------------------- */
+  .products {
+    padding-block: var(--space-48);
+  }
+
+  .section-head {
+    margin-bottom: var(--space-48);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-48);
+  }
+
+  /* NEW 뱃지는 제목 오른쪽에 나란히 */
+  .section-title-row--new {
+    align-items: center;
+  }
+
+  .section-title-row--new .badge {
+    transform: none;
+  }
+
+  /* --- 카테고리 : 옆으로 넘기는 슬라이드 ----------------- */
+  .category {
+    padding-block: calc(var(--space-120) + var(--space-24));
+  }
+
+  .category .section-head {
+    margin-bottom: var(--space-80);
+  }
+
+  /* 슬라이드가 화면 오른쪽 끝까지 이어지도록 오른쪽으로 확장 */
+  .category-swiper {
+    margin-right: calc(50% - 50vw);
+  }
+
+  .category-swiper .swiper-slide {
+    width: 15.625rem; /* 250px */
+  }
+
+  /* --- 스타일링 : 이미지 위 / 글 아래 ------------------- */
+  .styling {
+    padding-block: var(--space-48);
+  }
+
+  .styling__box {
+    grid-template-columns: 1fr;
+  }
+
+  .styling__image {
+    aspect-ratio: 704 / 520;
+  }
+
+  .styling__content {
+    padding: var(--space-56) calc(var(--space-64) + var(--space-8));
+  }
+
+  /* --- 푸터 : 브랜드 위 / 메뉴 아래 --------------------- */
+  .footer {
+    padding-block: var(--space-48);
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: var(--space-48);
+  }
+
+  .footer__nav {
+    grid-template-columns: 10.625rem 10.625rem 1fr; /* 170px 170px 나머지 */
+  }
+
+  .footer__heading {
+    font-size: var(--font-category);
+  }
+
+  .footer__bottom {
+    margin-top: var(--space-24);
+    padding-top: var(--space-24);
+  }
+
+  .footer__copy {
+    font-size: var(--font-body-sm);
+  }
+}
+
+
+/* =========================================================
+   MOBILE (~ 767px)
+   ========================================================= */
+@media (max-width: 767px) {
+
+  /* 모바일은 화면 폭에 맞춰 늘어남 (390px 기준 콘텐츠 358px) */
+  .container {
+    max-width: none;
+  }
+
+  /* --- 헤더 : 메뉴는 햄버거 버튼으로 열기 --------------- */
+  .header__bag {
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-left: auto;
+  }
+
+  .header__bag-text {
+    display: none; /* BAG 글자는 숨기고 아이콘만 */
+  }
+
+  .header__menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-left: var(--space-4);
+    margin-right: calc(var(--space-8) * -1);
+    padding-inline: var(--space-8);
+  }
+
+  .header__menu-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-primary);
+  }
+
+  /* 메뉴가 열렸을 때 햄버거 → X 모양 */
+  .header.is-open .header__menu-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .header.is-open .header__menu-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header.is-open .header__menu-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* 드롭다운 메뉴 패널 (기본은 숨김) */
+  .gnb {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    background-color: var(--bg-soft);
+    border-bottom: 1px solid var(--border-neutral);
+  }
+
+  .header.is-open .gnb {
+    display: block;
+  }
+
+  .gnb__list {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-8) var(--container-gutter) var(--space-16);
+  }
+
+  .gnb__link {
+    padding-block: var(--space-12);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .gnb__list li:last-child .gnb__link {
+    border-bottom: 0;
+  }
+
+  /* --- 메인 배너 ---------------------------------------- */
+  .hero__inner {
+    padding-block: var(--space-40);
+  }
+
+  .hero__text {
+    padding-inline: 0;
+  }
+
+  .breadcrumb {
+    font-size: var(--font-body-sm);
+  }
+
+  .hero__title {
+    margin-top: var(--space-16);
+  }
+
+  .hero__subtitle {
+    margin-top: var(--space-16);
+  }
+
+  .hero__desc {
+    margin-top: var(--space-24);
+  }
+
+  .hero__text .btn {
+    margin-top: var(--space-24);
+  }
+
+  .btn--primary {
+    padding: var(--space-12) var(--space-24);
+  }
+
+  .hero__caption {
+    margin-top: var(--space-24);
+    font-size: var(--font-body);
+  }
+
+  /* 정사각형 이미지 박스 (330px) */
+  .hero__visual {
+    max-width: 20.625rem;
+    margin-top: var(--space-40);
+  }
+
+  /* --- 브랜드 스토리 : 세로 1열 ------------------------- */
+  .brand-story {
+    padding-block: var(--space-40) var(--space-56);
+  }
+
+  .tape-banner {
+    margin-top: var(--space-40);
+    margin-inline: var(--space-8);
+    padding: var(--space-8);
+  }
+
+  .tape-banner__text {
+    font-size: var(--font-h4);
+    font-weight: 500;
+    white-space: normal; /* 아주 좁은 화면에서는 줄바꿈 허용 */
+  }
+
+  .tape-banner::before,
+  .tape-banner::after {
+    width: 2.75rem;
+    height: 1rem;
+  }
+
+  .tape-banner::before {
+    top: 0.375rem;
+    left: 0.25rem;
+  }
+
+  .tape-banner::after {
+    top: calc(100% - 0.25rem);
+    left: calc(100% - 0.25rem);
+  }
+
+  .story-list {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+    margin-top: var(--space-40);
+    padding-inline: var(--space-16);
+  }
+
+  .story-item__num {
+    font-size: var(--font-body-sm);
+  }
+
+  .story-item__title {
+    margin-top: var(--space-8);
+  }
+
+  .story-item__desc {
+    margin-top: var(--space-8);
+  }
+
+  /* --- 섹션 머리 : "전체 보기"는 오른쪽 위 -------------- */
+  .section-head,
+  .section-head--bottom {
+    align-items: flex-start;
+  }
+
+  .section-title {
+    font-size: var(--font-body-lg);
+  }
+
+  .badge,
+  .badge--outline {
+    margin-left: var(--space-8);
+    padding: 0.125rem var(--space-8);
+    font-size: var(--font-body-sm);
+  }
+
+  .more-link {
+    font-size: var(--font-caption);
+  }
+
+  /* --- 상품 카드 : 1열, 가운데 정렬 --------------------- */
+  .products {
+    padding-block: var(--space-40);
+  }
+
+  .section-head,
+  .products--new .section-head {
+    margin-bottom: var(--space-56);
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: var(--space-32);
+  }
+
+  .product-grid > li {
+    width: 100%;
+    max-width: 15.625rem; /* 카드 폭 250px */
+  }
+
+  /* --- 카테고리 슬라이드 -------------------------------- */
+  .category {
+    padding-block: var(--space-40) var(--space-56);
+  }
+
+  .category .section-head {
+    margin-bottom: var(--space-40);
+  }
+
+  .category-swiper .swiper-slide {
+    width: 11.5625rem; /* 185px */
+  }
+
+  .category-item__name {
+    margin-top: var(--space-12);
+  }
+
+  /* --- 스타일링 ----------------------------------------- */
+  .styling {
+    padding-block: var(--space-32) var(--space-40);
+  }
+
+  .styling__image {
+    aspect-ratio: 358 / 265;
+  }
+
+  .styling__content {
+    padding: var(--space-40) calc(var(--space-56) + var(--space-12));
+  }
+
+  .styling__content .breadcrumb {
+    font-size: var(--font-body-sm);
+  }
+
+  .styling__title {
+    margin-top: var(--space-16);
+    font-size: var(--font-h3);
+  }
+
+  .br-pc {
+    display: none;
+  }
+
+  .br-mo {
+    display: inline;
+  }
+
+  .styling__desc {
+    margin-top: var(--space-16);
+  }
+
+  .styling__content .tag-list {
+    margin-top: var(--space-12);
+  }
+
+  .tag {
+    padding: 0.125rem var(--space-16);
+    font-size: var(--font-body-sm);
+  }
+
+  .styling__content .btn {
+    margin-top: var(--space-16);
+  }
+
+  .btn--outline {
+    padding: var(--space-12);
+  }
+
+  /* --- 흐르는 띠 ---------------------------------------- */
+  .marquee {
+    padding-block: var(--space-8);
+  }
+
+  .marquee__text {
+    line-height: 1.4;
+  }
+
+  .marquee__group {
+    gap: var(--space-24);
+    padding-right: var(--space-24);
+  }
+
+  /* --- 푸터 --------------------------------------------- */
+  .footer {
+    padding-block: var(--space-40);
+  }
+
+  .footer__top {
+    gap: var(--space-24);
+  }
+
+  .footer__desc {
+    font-size: var(--font-body-sm);
+  }
+
+  /* 3개 메뉴를 양 끝까지 균등 배치 */
+  .footer__nav {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+
+  .footer__heading {
+    font-size: var(--font-body-sm);
+  }
+
+  .footer__links {
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+    font-size: var(--font-caption);
+    line-height: 1.4;
+  }
+
+  /* 저작권 문구 아래에 약관 링크가 오도록 세로 배치 */
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+    margin-top: var(--space-16);
+    padding-top: var(--space-16);
+  }
+
+  .footer__copy {
+    font-size: var(--font-caption);
+  }
+
+  .footer__policy {
+    gap: var(--space-16);
+    font-size: var(--font-label);
+  }
+}

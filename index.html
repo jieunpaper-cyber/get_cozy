@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GET COZY. | Feel @t Home. 포스터 스토어</title>
+    <meta
+      name="description"
+      content="어디보다 편안한 나의 공간. 좋아하는 포스터 한 장으로 나만의 취향이 담긴 공간을 완성해 보세요."
+    />
+
+    <!-- 웹 폰트 : M PLUS U(영문), Noto Sans KR(한글) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+U:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Swiper.js (카테고리 슬라이드) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!--
+    CSS 불러오는 순서가 중요합니다!
+    1. variables.css  : 디자인 토큰(색상·폰트·간격)
+    2. base.css       : 초기화 + 공통 기본 스타일
+    3. style.css      : 각 영역(헤더/배너/카드/푸터) 스타일 = 데스크톱 기준
+    4. responsive.css : 태블릿·모바일에서 바뀌는 부분
+  -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- =====================================================
+       1. 헤더 (Header)
+       ===================================================== -->
+    <header class="header" id="top">
+      <div class="container header__inner">
+        <!-- 로고 -->
+        <a href="#top" class="header__logo font-en">GET COZY.</a>
+
+        <!-- 메인 메뉴 : 모바일에서는 햄버거 버튼으로 열고 닫음 -->
+        <nav class="gnb" id="gnb" aria-label="주 메뉴">
+          <ul class="gnb__list">
+            <li><a href="#brand-story" class="gnb__link">ABOUT</a></li>
+            <li><a href="#best-posters" class="gnb__link">POSTERS</a></li>
+            <li><a href="#" class="gnb__link">MY</a></li>
+          </ul>
+        </nav>
+
+        <!-- 장바구니 -->
+        <a href="#" class="header__bag" aria-label="장바구니">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M5 8h14l-1 13H6L5 8Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M9 10V6a3 3 0 0 1 6 0v4"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="header__bag-text font-en">BAG</span>
+        </a>
+
+        <!-- 햄버거 버튼 (모바일에서만 보임) -->
+        <button
+          type="button"
+          class="header__menu-btn"
+          aria-controls="gnb"
+          aria-expanded="false"
+          aria-label="메뉴 열기"
+        >
+          <span class="header__menu-bar"></span>
+          <span class="header__menu-bar"></span>
+          <span class="header__menu-bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- =====================================================
+         2. 메인 배너 (Hero)
+         ===================================================== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <div class="hero__text">
+            <p class="breadcrumb font-en">
+              <span>GET COZY.</span>
+              <span class="breadcrumb__divider" aria-hidden="true">/</span>
+              <span>POSTER STORE</span>
+            </p>
+            <h1 class="hero__title font-en" id="hero-title">
+              Feel <span class="hero__at">@</span>t Home.
+            </h1>
+            <p class="hero__subtitle">어디보다 편안한 나의 공간</p>
+            <p class="hero__desc">
+              매일 머무는 공간에서, 나만의 취향을 유영하다.
+            </p>
+            <a href="#best-posters" class="btn btn--primary">
+              포스터 둘러보기
+              <span class="btn__arrow" aria-hidden="true">↗</span>
+            </a>
+            <p class="hero__caption">일상 공간이 조금 더 좋아지는 방법.</p>
+          </div>
+
+          <!-- 데스크톱은 가로형, 태블릿·모바일은 정사각형 이미지를 사용 -->
+          <div class="hero__visual hero-swiper swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <img
+                  src="assets/images/room-pic/room-pic-1.png"
+                  alt="공간 사진 1"
+                />
+              </div>
+              <div class="swiper-slide">
+                <img
+                  src="assets/images/room-pic/room-pic-4.png"
+                  alt="공간 사진 4"
+                />
+              </div>
+              <div class="swiper-slide">
+                <img
+                  src="assets/images/room-pic/room-pic-2.png"
+                  alt="공간 사진 2"
+                />
+              </div>
+              <div class="swiper-slide">
+                <img
+                  src="assets/images/room-pic/room-pic-5.png"
+                  alt="공간 사진 5"
+                />
+              </div>
+              <div class="swiper-slide">
+                <img
+                  src="assets/images/room-pic/room-pic-3.png"
+                  alt="공간 사진 3"
+                />
+              </div>
+              <div class="swiper-slide">
+                <img
+                  src="assets/images/room-pic/room-pic-6.png"
+                  alt="공간 사진 6"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- =====================================================
+         3. 콘텐츠 영역 ① 브랜드 스토리
+         ===================================================== -->
+      <section
+        class="brand-story"
+        id="brand-story"
+        aria-labelledby="brand-story-title"
+      >
+        <div class="container">
+          <p class="section-label font-en">BRAND STORY</p>
+
+          <!-- 마스킹 테이프로 붙인 듯한 띠 배너 -->
+          <div class="tape-banner">
+            <h2 class="tape-banner__text font-en" id="brand-story-title">
+              Tape Your Poster, GET COZY.
+            </h2>
+          </div>
+
+          <ol class="story-list">
+            <li class="story-item">
+              <span class="story-item__num font-en">01</span>
+              <h3 class="story-item__title">취향을 담다</h3>
+              <p class="story-item__desc">
+                좋아하는 이미지와 색감으로 나만의 취향을 표현하세요.
+              </p>
+            </li>
+            <li class="story-item">
+              <span class="story-item__num font-en">02</span>
+              <h3 class="story-item__title">공간을 채우다</h3>
+              <p class="story-item__desc">
+                가구를 바꾸지 않아도 벽 한 면이 새로운 분위기가 돼요.
+              </p>
+            </li>
+            <li class="story-item">
+              <span class="story-item__num font-en">03</span>
+              <h3 class="story-item__title">일상을 더 편안하게</h3>
+              <p class="story-item__desc">
+                내가 머무는 공간에서 마음 놓고 편안하게 쉬어 보세요.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         4. 상품 카드 영역 ① BEST POSTERS
+         ===================================================== -->
+      <section
+        class="products products--best"
+        id="best-posters"
+        aria-labelledby="best-title"
+      >
+        <div class="container">
+          <div class="section-head section-head--bottom">
+            <div class="section-head__text">
+              <p class="section-label font-en">BEST POSTERS</p>
+              <div class="section-title-row">
+                <h2 class="section-title" id="best-title">
+                  지금 가장 사랑받는 포스터
+                </h2>
+                <span class="badge font-en">BEST</span>
+              </div>
+            </div>
+            <a href="#" class="more-link"
+              >전체 보기 <span aria-hidden="true">↗</span></a
+            >
+          </div>
+
+          <!-- 상품 카드 목록 : 카드 하나 = <li> 하나. 복사해서 늘리면 됩니다. -->
+          <ul class="product-grid">
+            <li>
+              <a href="#" class="product-card">
+                <div class="product-card__thumb">
+                  <img
+                    src="assets/images/best-after-records.jpg"
+                    width="330"
+                    height="440"
+                    alt="After Records 포스터"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__category font-en">City Pop</span>
+                  <h3 class="product-card__title font-en">After Records</h3>
+                  <p class="product-card__price font-en">19,000원</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="product-card">
+                <div class="product-card__thumb">
+                  <img
+                    src="assets/images/best-tokyo-book-delivery.jpg"
+                    width="330"
+                    height="440"
+                    alt="Tokyo, Book Delivery 포스터"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__category font-en">Retro</span>
+                  <h3 class="product-card__title font-en">
+                    Tokyo, Book Delivery
+                  </h3>
+                  <p class="product-card__price font-en">18,000원</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="product-card">
+                <div class="product-card__thumb">
+                  <img
+                    src="assets/images/best-orange-marmalade.jpg"
+                    width="330"
+                    height="440"
+                    alt="Orange Marmalade 포스터"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__category font-en">Vintage</span>
+                  <h3 class="product-card__title font-en">Orange Marmalade</h3>
+                  <p class="product-card__price font-en">20,000원</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="product-card">
+                <div class="product-card__thumb">
+                  <img
+                    src="assets/images/best-night-time.jpg"
+                    width="330"
+                    height="440"
+                    alt="Night Time 포스터"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__category font-en"
+                    >Illustration</span
+                  >
+                  <h3 class="product-card__title font-en">Night Time</h3>
+                  <p class="product-card__price font-en">20,000원</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         5. 콘텐츠 영역 ② CATEGORY (Swiper 슬라이드)
+         - 데스크톱: 5개가 한 줄에 모두 보임 (슬라이드 자동 잠금)
+         - 태블릿·모바일: 손가락으로 옆으로 넘겨 보기
+         ===================================================== -->
+      <section class="category" aria-labelledby="category-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__text">
+              <p class="section-label font-en">CATEGORY</p>
+              <h2 class="section-title" id="category-title">
+                어떤 분위기가 끌리나요?
+              </h2>
+            </div>
+          </div>
+
+          <div class="swiper category-swiper">
+            <ul class="swiper-wrapper">
+              <li class="swiper-slide">
+                <a href="#" class="category-item">
+                  <span class="category-item__thumb"
+                    ><img
+                      src="assets/images/cat-citypop.jpg"
+                      width="250"
+                      height="250"
+                      alt=""
+                      loading="lazy"
+                  /></span>
+                  <span class="category-item__name font-en">City Pop</span>
+                </a>
+              </li>
+              <li class="swiper-slide">
+                <a href="#" class="category-item">
+                  <span class="category-item__thumb"
+                    ><img
+                      src="assets/images/cat-retro.jpg"
+                      width="250"
+                      height="250"
+                      alt=""
+                      loading="lazy"
+                  /></span>
+                  <span class="category-item__name font-en">Retro</span>
+                </a>
+              </li>
+              <li class="swiper-slide">
+                <a href="#" class="category-item">
+                  <span class="category-item__thumb"
+                    ><img
+                      src="assets/images/cat-vintage.jpg"
+                      width="250"
+                      height="250"
+                      alt=""
+                      loading="lazy"
+                  /></span>
+                  <span class="category-item__name font-en">Vintage</span>
+                </a>
+              </li>
+              <li class="swiper-slide">
+                <a href="#" class="category-item">
+                  <span class="category-item__thumb"
+                    ><img
+                      src="assets/images/cat-illustration.jpg"
+                      width="250"
+                      height="250"
+                      alt=""
+                      loading="lazy"
+                  /></span>
+                  <span class="category-item__name font-en">Illustration</span>
+                </a>
+              </li>
+              <li class="swiper-slide">
+                <a href="#" class="category-item">
+                  <span class="category-item__thumb"
+                    ><img
+                      src="assets/images/cat-crayon.jpg"
+                      width="250"
+                      height="250"
+                      alt=""
+                      loading="lazy"
+                  /></span>
+                  <span class="category-item__name font-en">Crayon</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         6. 상품 카드 영역 ② NEW POSTERS
+         ===================================================== -->
+      <section class="products products--new" aria-labelledby="new-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__text">
+              <p class="section-label font-en">NEW POSTERS</p>
+              <div class="section-title-row section-title-row--new">
+                <h2 class="section-title" id="new-title">새로 도착했어요</h2>
+                <span class="badge badge--outline font-en">NEW</span>
+              </div>
+            </div>
+            <a href="#" class="more-link"
+              >전체 보기 <span aria-hidden="true">↗</span></a
+            >
+          </div>
+
+          <ul class="product-grid">
+            <li>
+              <a href="#" class="product-card product-card--bordered">
+                <div class="product-card__thumb">
+                  <img
+                    src="assets/images/new-like-lemon.jpg"
+                    width="328"
+                    height="439"
+                    alt="Like Lemon 포스터"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__category font-en">Crayon</span>
+                  <h3 class="product-card__title font-en">Like Lemon</h3>
+                  <p class="product-card__price font-en">13,000원</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="product-card product-card--bordered">
+                <div class="product-card__thumb">
+                  <img
+                    src="assets/images/new-summer-memory.jpg"
+                    width="328"
+                    height="439"
+                    alt="Summer Memory 포스터"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__category font-en">Crayon</span>
+                  <h3 class="product-card__title font-en">Summer Memory</h3>
+                  <p class="product-card__price font-en">14,000원</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="product-card product-card--bordered">
+                <div class="product-card__thumb">
+                  <img
+                    src="assets/images/new-cheapest-flight.jpg"
+                    width="328"
+                    height="439"
+                    alt="Cheapest Flight 포스터"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__category font-en">Retro</span>
+                  <h3 class="product-card__title font-en">Cheapest Flight</h3>
+                  <p class="product-card__price font-en">17,000원</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="product-card product-card--bordered">
+                <div class="product-card__thumb">
+                  <img
+                    src="assets/images/new-young-man.jpg"
+                    width="328"
+                    height="439"
+                    alt="Young Man 포스터"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-card__body">
+                  <span class="product-card__category font-en">Retro</span>
+                  <h3 class="product-card__title font-en">Young Man</h3>
+                  <p class="product-card__price font-en">19,000원</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         7. 콘텐츠 영역 ③ STYLING / ROOM
+         ===================================================== -->
+      <section class="styling" aria-labelledby="styling-title">
+        <div class="container">
+          <div class="styling__box">
+            <div class="styling__image">
+              <img
+                src="assets/images/styling-room.jpg"
+                width="720"
+                height="520"
+                alt="빈티지 포스터로 꾸민 침실"
+                loading="lazy"
+              />
+            </div>
+            <div class="styling__content">
+              <p class="breadcrumb font-en">
+                <span>STYLING</span>
+                <span class="breadcrumb__divider" aria-hidden="true">/</span>
+                <span>ROOM</span>
+              </p>
+              <h2 class="styling__title" id="styling-title">
+                포스터로 완성하는<br class="br-pc" />
+                나의 공간
+              </h2>
+              <p class="styling__desc">
+                거실, 침실, 서재까지.<br class="br-mo" />
+                공간별 포스터 스타일링 사례를 만나보세요.
+              </p>
+              <ul class="tag-list">
+                <li><a href="#" class="tag">거실</a></li>
+                <li><a href="#" class="tag">침실</a></li>
+                <li><a href="#" class="tag">서재</a></li>
+              </ul>
+              <a href="#" class="btn btn--outline">
+                스타일링 보러 가기
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         8. 흐르는 띠 (Marquee)
+         - 같은 문구 묶음(.marquee__group)을 2번 넣어 끊김 없이 반복
+         ===================================================== -->
+      <div
+        class="marquee"
+        role="marquee"
+        aria-label="Tape Your Poster, GET COZY."
+      >
+        <div class="marquee__track" aria-hidden="true">
+          <div class="marquee__group">
+            <span class="marquee__text font-en"
+              >Tape Your Poster, GET COZY.</span
+            >
+            <span class="marquee__text font-en">:-3</span>
+            <span class="marquee__star">✦</span>
+            <span class="marquee__text font-en"
+              >Tape Your Poster, GET COZY.</span
+            >
+            <span class="marquee__text font-en">:-3</span>
+            <span class="marquee__star">✦</span>
+          </div>
+          <div class="marquee__group">
+            <span class="marquee__text font-en"
+              >Tape Your Poster, GET COZY.</span
+            >
+            <span class="marquee__text font-en">:-3</span>
+            <span class="marquee__star">✦</span>
+            <span class="marquee__text font-en"
+              >Tape Your Poster, GET COZY.</span
+            >
+            <span class="marquee__text font-en">:-3</span>
+            <span class="marquee__star">✦</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================
+       9. 푸터 (Footer)
+       ===================================================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <p class="footer__logo font-en">GET COZY.</p>
+            <p class="footer__desc">
+              좋아하는 포스터 한 장으로,<br />나만의 취향이 담긴 편안한 공간을
+              완성해 보세요.
+            </p>
+          </div>
+
+          <nav class="footer__nav" aria-label="푸터 메뉴">
+            <div class="footer__col">
+              <p class="footer__heading font-en">EXPLORE</p>
+              <ul class="footer__links">
+                <li><a href="#brand-story">ABOUT</a></li>
+                <li><a href="#best-posters">POSTERS</a></li>
+                <li><a href="#">MY</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <p class="footer__heading font-en">SUPPORT</p>
+              <ul class="footer__links">
+                <li><a href="#">공지사항</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">1:1 문의</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <p class="footer__heading font-en">CONNECT</p>
+              <ul class="footer__links">
+                <li>
+                  <a href="#">Instagram <span aria-hidden="true">↗</span></a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="footer__copy font-en">© GET COZY. All rights reserved.</p>
+          <ul class="footer__policy">
+            <li><a href="#">이용약관</a></li>
+            <li><a href="#">개인정보처리방침</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Swiper.js 라이브러리 → 그 다음에 우리가 만든 main.js -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
