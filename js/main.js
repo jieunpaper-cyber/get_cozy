@@ -100,6 +100,21 @@ function initHeroSwiper() {
 
   if (!heroSwiper || typeof Swiper === "undefined") return;
 
+  // 이미지의 실제 비율에 따라 가로 사진 슬라이드에 클래스를 붙인다.
+  heroSwiper.querySelectorAll(".swiper-slide img").forEach(function (image) {
+    function markLandscape() {
+      if (image.naturalWidth > image.naturalHeight) {
+        image.closest(".swiper-slide").classList.add("hero-slide--landscape");
+      }
+    }
+
+    if (image.complete) {
+      markLandscape();
+    } else {
+      image.addEventListener("load", markLandscape, { once: true });
+    }
+  });
+
   new Swiper(heroSwiper, {
     slidesPerView: "auto",
     centeredSlides: true,
