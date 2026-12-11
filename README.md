@@ -9,13 +9,13 @@ HTML · CSS · JavaScript만으로 구현한 반응형 웹사이트입니다.
 
 ## 사용 기술
 
-| 구분 | 내용 |
-| --- | --- |
-| 마크업 | HTML5 (시맨틱 태그: header / main / section / footer) |
-| 스타일 | CSS 변수(디자인 토큰), CSS Grid · Flexbox, 미디어쿼리 |
-| 스크립트 | Vanilla JavaScript (모바일 메뉴), Swiper.js 11 (CDN) |
-| 폰트 | Google Fonts – M PLUS U(영문), Noto Sans KR(한글) |
-| 배포 | Netlify (빌드 없이 정적 파일 그대로 배포) |
+| 구분     | 내용                                                  |
+| -------- | ----------------------------------------------------- |
+| 마크업   | HTML5 (시맨틱 태그: header / main / section / footer) |
+| 스타일   | CSS 변수(디자인 토큰), CSS Grid · Flexbox, 미디어쿼리 |
+| 스크립트 | Vanilla JavaScript (모바일 메뉴), Swiper.js 11 (CDN)  |
+| 폰트     | Google Fonts – M PLUS U(영문), Noto Sans KR(한글)     |
+| 배포     | Netlify (빌드 없이 정적 파일 그대로 배포)             |
 
 ## 파일 구조
 
@@ -52,4 +52,5 @@ HTML · CSS · JavaScript만으로 구현한 반응형 웹사이트입니다.
 - **반응형 기준점** → Tablet `max-width: 1199px`, Mobile `max-width: 767px`
   (`variables.css`, `responsive.css`, `main.js`의 Swiper `breakpoints`를 함께 수정)
 - **흐르는 띠 속도** → `style.css`의 `.marquee__track` → `animation: marquee 40s …` 숫자 변경
+
 # get_cozy

@@ -59,7 +59,7 @@
   /* Text : 글자 색 */
   --text-primary: #222222;
   --text-secondary: #222222a6; /* 65% 투명도 */
-  --text-tertiary: #22222273;  /* 45% 투명도 */
+  --text-tertiary: #22222273; /* 45% 투명도 */
   --text-accent: #9c454b;
   --text-inverse: #ffffff;
 }
@@ -83,24 +83,24 @@
    ========================================================= */
 :root {
   /* 02. TYPOGRAPHY */
-  --font-body-too-sm: 0.75rem;   /* 12px */
-  --font-label: 0.75rem;         /* 12px */
-  --font-body-sm: 0.875rem;      /* 14px */
-  --font-button: 0.875rem;       /* 14px */
-  --font-caption: 0.875rem;      /* 14px */
-  --font-price: 0.875rem;        /* 14px */
-  --font-body: 1rem;             /* 16px */
-  --font-button-lg: 1rem;        /* 16px */
-  --font-category: 1.125rem;     /* 18px (Figma: --font-카테고리) */
-  --font-body-lg: 1.25rem;       /* 20px */
-  --font-h4: 1.5rem;             /* 24px */
-  --font-product-title: 1.5rem;  /* 24px */
-  --font-h3: 1.75rem;            /* 28px */
-  --font-h2: 2.25rem;            /* 36px */
-  --font-header-logo: 2.75rem;   /* 44px */
-  --font-h1: 3rem;               /* 48px */
-  --font-brand: 3rem;            /* 48px */
-  --font-display: 4rem;          /* 64px */
+  --font-body-too-sm: 0.75rem; /* 12px */
+  --font-label: 0.75rem; /* 12px */
+  --font-body-sm: 0.875rem; /* 14px */
+  --font-button: 0.875rem; /* 14px */
+  --font-caption: 0.875rem; /* 14px */
+  --font-price: 0.875rem; /* 14px */
+  --font-body: 1rem; /* 16px */
+  --font-button-lg: 1rem; /* 16px */
+  --font-category: 1.125rem; /* 18px (Figma: --font-카테고리) */
+  --font-body-lg: 1.25rem; /* 20px */
+  --font-h4: 1.5rem; /* 24px */
+  --font-product-title: 1.5rem; /* 24px */
+  --font-h3: 1.75rem; /* 28px */
+  --font-h2: 2.25rem; /* 36px */
+  --font-header-logo: 2.75rem; /* 44px */
+  --font-h1: 3rem; /* 48px */
+  --font-brand: 3rem; /* 48px */
+  --font-display: 4rem; /* 64px */
 
   /* 하단 흐르는 띠(마키) 글자 크기 – 시안 측정값 */
   --font-marquee: 3rem;
@@ -131,8 +131,8 @@
   --radius-full: 62.4375rem;
 
   /* 05. LAYOUT */
-  --container-width: 80rem;         /* 1280px */
-  --container-1440-width: 90rem;    /* 1440px : 실제 콘텐츠 폭 */
+  --container-width: 80rem; /* 1280px */
+  --container-1440-width: 90rem; /* 1440px : 실제 콘텐츠 폭 */
   --gap-xs: 0.25rem;
   --gap-sm: 0.5rem;
   --gap-md: 1rem;
@@ -142,15 +142,15 @@
   --gap-3xl: 4rem;
   --gap-4xl: 5rem;
   --margin-side: 20rem;
-  --padding-side: 15rem;            /* 1920px 화면 기준 좌우 여백 */
-  --screen-width: 120rem;           /* 1920px */
+  --padding-side: 15rem; /* 1920px 화면 기준 좌우 여백 */
+  --screen-width: 120rem; /* 1920px */
   --section-spacing: 7.5rem;
 
   /* 화면이 1920px보다 좁을 때 콘텐츠가 화면 끝에 붙지 않게 하는 최소 여백 */
   --container-gutter: 2rem;
 
   /* 헤더 높이 (모바일 메뉴 위치 계산용) */
-  --header-height: 6.4375rem;       /* 103px */
+  --header-height: 6.4375rem; /* 103px */
 
   /* 06. ICON */
   --icon-sm: 1rem;
@@ -203,7 +203,7 @@
     --space-120: 6rem;
 
     /* 05. LAYOUT */
-    --container-1440-width: 44rem;  /* 704px */
+    --container-1440-width: 44rem; /* 704px */
     --container-width: 44rem;
     --gap-xs: 0.25rem;
     --gap-sm: 0.5rem;
@@ -290,7 +290,7 @@
     --section-spacing: 3rem;
 
     --container-gutter: var(--padding-side);
-    --header-height: 4rem;             /* 64px */
+    --header-height: 4rem; /* 64px */
 
     /* 06. ICON */
     --icon-sm: 1rem;
