@@ -122,6 +122,10 @@ function initHeroSwiper() {
     loop: true,
     grabCursor: true,
     simulateTouch: true,
+    pagination: {
+      el: heroSwiper.querySelector(".hero-swiper__progress"),
+      type: "progressbar",
+    },
     breakpoints: {
       768: {
         spaceBetween: -36,

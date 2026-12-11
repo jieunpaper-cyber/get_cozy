@@ -372,7 +372,7 @@
 
 .hero__visual .swiper-slide-prev {
   z-index: 2;
-  transform: scale(0.82) rotate(-5deg);
+  transform: translateY(clamp(2rem, 6vw, 5rem)) scale(0.82) rotate(-5deg);
 }
 
 .hero__visual .swiper-slide-active {
@@ -396,7 +396,34 @@
 
 .hero__visual .swiper-slide-next {
   z-index: 2;
-  transform: scale(0.82) rotate(5deg);
+  transform: translateY(clamp(2rem, 6vw, 5rem)) scale(0.82) rotate(5deg);
+}
+
+.hero__visual
+  .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(
+    .swiper-slide-next
+  ) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__visual .hero-swiper__progress {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 0;
+  background: rgba(34, 34, 34, 0.16);
+}
+
+.hero__visual .hero-swiper__progress .swiper-pagination-progressbar-fill {
+  border-radius: inherit;
+  background: var(--accent-default);
 }
 
 .hero-collage {
@@ -469,13 +496,13 @@
 }
 
 .tape-banner::before {
-  top: 0.75rem;
-  left: 0.75rem;
+  top: 0.5rem;
+  left: 0.5rem;
 }
 
 .tape-banner::after {
-  top: calc(100% - 0.75rem);
-  left: calc(100% - 0.75rem);
+  top: calc(100% - 0.25rem);
+  left: calc(100% - 0.25rem);
 }
 
 .story-list {
@@ -539,9 +566,12 @@
   height: 100%;
   color: var(--text-primary);
   background-color: var(--bg-surface);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  box-shadow: 0 6px 18px rgba(34, 34, 34, 0.16);
+  transition: transform 0.3s ease;
+}
+
+.products--best .product-card {
+  box-shadow: 0 8px 20px rgba(34, 34, 34, 0.28);
 }
 
 /* NEW 카드는 연한 테두리가 있음 */
@@ -589,17 +619,10 @@
 }
 
 /* ✨ 카드 인터랙션 : 살짝 떠오르고 이미지가 조금 확대 */
-.product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgba(34, 34, 34, 0.16);
-}
-
-.product-card:hover .product-card__thumb img {
-  transform: scale(1.04);
-}
-
-.product-card:hover .product-card__title {
-  color: var(--text-accent);
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-10px);
+  }
 }
 
 /* 클릭하는 순간 살짝 눌리는 느낌 */
