@@ -215,7 +215,7 @@
 .header {
   position: relative;
   z-index: 100;
-  background-color: var(--bg-soft);
+  background-color: var(--base-soft-red);
   border-bottom: 1px solid var(--border-neutral);
 }
 
@@ -288,6 +288,20 @@
   background-color: var(--bg-soft);
 }
 
+.hero--3d {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 62% 88%, #e8d4d2 0%, transparent 48%),
+    linear-gradient(180deg, #d9b8b5 0%, #ffffff 14%, #ffffff 72%, #d9b8b5 100%);
+}
+
+.hero__frame {
+  display: block;
+  width: 100%;
+  height: max(32.5rem, calc(100svh - var(--header-height)));
+  border: 0;
+}
+
 .hero__inner {
   /* display: grid;
   grid-template-columns: 45fr 55fr; */
@@ -336,14 +350,6 @@
 .hero__visual {
   overflow: hidden;
   aspect-ratio: 790 / 740;
-  background-color: var(--base-background);
-  background-image: radial-gradient(
-    ellipse at center,
-    var(--base-soft-red) 0%,
-    #ffffff 100%
-  );
-  border: 1px solid var(--border-neutral);
-  border-radius: var(--radius-sm);
 }
 
 .hero__visual .swiper-wrapper {
@@ -579,7 +585,6 @@
   border: 1px solid var(--border-default);
 }
 
-/* 이미지 영역 : 3:4 비율 고정 */
 .product-card__thumb {
   overflow: hidden;
   aspect-ratio: 3 / 4;

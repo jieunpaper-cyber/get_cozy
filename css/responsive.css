@@ -406,6 +406,29 @@
     font-size: var(--font-body-sm);
   }
 
+  .products--best .badge {
+    padding: 0.125rem 0.375rem;
+    font-size: var(--font-label);
+    line-height: 1.2;
+  }
+
+  .products--best .section-title-row {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .products--best .section-title {
+    min-width: 0;
+    white-space: nowrap;
+    font-size: clamp(1rem, 5.1vw, var(--font-body-lg));
+  }
+
+  .products--best .badge {
+    flex: 0 0 auto;
+    margin-left: 0;
+  }
+
   .more-link {
     font-size: var(--font-caption);
   }

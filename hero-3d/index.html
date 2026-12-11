@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GET COZY — Feel @t Home</title>
+<meta name="description" content="GET COZY 포스터 스토어의 메인 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+U:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : 스튜디오 포트폴리오의 첫 화면 — 조용한 카피, 화면은 작업물이 채움
+   IDEA   : 작업물이 떠 있는 작은 천체 모형(오러리), 일정 시간마다 대형이 바뀜
+   PICTURE: Three.js 3D 카드 인터랙션
+   COLOUR : 짙은 바탕 1 + 잉크 1 + 강조색 팔레트 (CONFIG.colors에서 교체)
+   LAYOUT : 100vh 한 화면, 상단 내비, 왼쪽 아래 카피, 오른쪽 아래 스크롤 표시 */
+:root{--bg:#ffffff;--ink:#222222;--muted:#5f4e4d;--accent:#9c454b;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+
+/* ── 히어로 ─────────────────────────────── */
+#hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:radial-gradient(ellipse at 62% 88%,#e8d4d2 0%,transparent 48%),linear-gradient(180deg,#d9b8b5 0%,#fff 14%,#fff 72%,#d9b8b5 100%);isolation:isolate}
+#stage,#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage{z-index:1}
+.no-webgl #stage{display:none}
+
+/* ── 내비게이션 ─────────────────────────── */
+.nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px max(4vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.brand img{height:28px;width:auto;display:none}
+.brand.has-logo img{display:block}.brand.has-logo span{display:none}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.nav ul a{opacity:.78;transition:opacity .18s}
+.nav ul a:hover,.nav a:focus-visible{opacity:1}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ── 카피 ───────────────────────────────── */
+.copy{position:absolute;z-index:4;left:12.5%;top:50%;bottom:auto;transform:translateY(-50%);width:min(32vw,560px);pointer-events:none}
+.copy>*{pointer-events:auto}
+.copy h1{margin:0 0 14px;word-break:keep-all;font-family:"M PLUS U","Noto Sans KR",sans-serif;font-weight:500;font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.copy h1 b{font-weight:700}
+.hero__at{text-shadow:-.05em .03em 0 #9c454b}
+.copy p{margin:0 0 22px;word-break:keep-all;color:var(--muted);font-size:16px;max-width:42ch}
+.copy .eyebrow{margin-bottom:12px;font:500 12px/1.4 "M PLUS U","Noto Sans KR",sans-serif;letter-spacing:.04em;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(34,34,34,.35);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;backdrop-filter:blur(6px);transition:background .18s,border-color .18s}
+.cta a:first-child{background:#9c454b;color:#fff;border-color:#9c454b}
+.cta a:hover{border-color:var(--ink)}
+
+/* ── 스크롤 표시 / 시안 안내 ─────────────── */
+.cue{position:absolute;z-index:4;right:max(4vw,16px);bottom:28px;font:500 12px/1 "M PLUS U","Noto Sans KR",sans-serif;color:var(--muted);display:flex;align-items:center;gap:10px}
+.cue i{display:block;width:1px;height:34px;background:currentColor;transform-origin:top;animation:cue 2.2s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ④ 시안 전용 UI — 실제 클라이언트 사이트에 적용할 때는 .demo 요소와 이 CSS를 지우세요 */
+.demo{position:absolute;z-index:6;right:max(4vw,16px);top:72px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;color:var(--muted)}
+.demo button{min-height:44px;padding:0 16px;border-radius:999px;border:1px dashed rgba(236,235,230,.45);background:rgba(12,15,14,.6);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.demo button:hover{border-style:solid}
+#drop{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(12,15,14,.82);font-size:20px;border:2px dashed var(--accent)}
+#drop.on{display:grid}
+
+/* ── 커서를 따라다니는 태그 ───────────────── */
+#tag{position:fixed;left:0;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:4px;max-width:320px;pointer-events:none;opacity:0;transition:opacity .15s;will-change:transform}
+#tag.on{opacity:1}
+#tag span{padding:3px 8px;border-radius:3px;font-size:13px;line-height:1.3;color:#0c0f0e;white-space:nowrap}
+#tag span.t{font-weight:700}
+
+@media(max-width:600px){
+  .nav ul{display:none}
+  .demo{top:auto;bottom:150px;right:16px}
+  .cue{display:none}
+  .copy{top:auto;bottom:clamp(24px,5vh,40px);left:20px;right:20px;width:auto;transform:none;max-width:none}
+}
+@media(min-width:601px) and (max-width:767px){.copy{left:6%;width:40vw}}
+@media(prefers-reduced-motion:reduce){.cue i{animation:none}}
+</style>
+</head>
+<body>
+
+<section id="hero" aria-label="소개">
+  <div id="stage" aria-hidden="true"></div>
+
+  <div class="copy">
+    <p class="eyebrow">GET COZY. / POSTER STORE</p>
+    <h1>Feel <span class="hero__at">@</span>t Home.</h1>
+    <p>매일 머무는 공간에서, 나만의 취향을 유영하다.</p>
+    <div class="cta"><a href="#best-posters" target="_parent">포스터 둘러보기 ↗</a><a href="#brand-story" target="_parent">브랜드 이야기</a></div>
+  </div>
+
+  <div class="cue" aria-hidden="true">Scroll<i></i></div>
+
+</section>
+
+<div id="tag" aria-hidden="true"></div>
+
+<!-- Three.js r149 (3D 라이브러리, MIT 라이선스). vendor/ 폴더에 함께 들어 있어 인터넷 없이도 작동합니다.
+     파일이 없을 때만 CDN에서 불러옵니다. -->
+<script src="vendor/three.min.js"></script>
+<script>window.THREE || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>');</script>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   ★★★ 클라이언트 맞춤 설정 — 보통은 이 블록만 바꾸면 됩니다 ★★★
+   ════════════════════════════════════════════════════════════════ */
+window.HERO_CONFIG = {
+
+  /* ① [이미지 교체] 작업 이미지 목록 ─────────────────────────────
+     - src  : 이미지 경로. 이 HTML 옆 images/ 폴더에 넣고 'images/파일명.jpg'
+              비워 두면('') 색 카드 + "교체 영역" 표시가 대신 나옵니다.
+     - title/tags/year : 마우스를 올렸을 때 커서를 따라다니는 태그 내용
+     - 권장: 가로 800~1200px JPG/WebP, 300KB 이하. 비율은 자동 인식
+     - 주의: 다른 도메인 이미지는 CORS 허용이 없으면 안 보입니다 → 같은 서버에 두세요
+     - 주의: 파일을 더블클릭(file://)으로 열면 브라우저 보안 때문에 이미지가 안 뜹니다
+             → 로컬 서버(VS Code Live Server 등)나 실제 서버에서 여세요
+     - 개수가 count보다 적으면 반복해서 채웁니다 */
+  images: [
+    { src: '../assets/images/room-pic/room-pic-1.png', title: 'Warm Corner', tags: ['Room styling'] },
+    { src: '../assets/images/room-pic/room-pic-2.png', title: 'Morning Light', tags: ['Room styling'] },
+    { src: '../assets/images/room-pic/room-pic-3.png', title: 'Quiet Afternoon', tags: ['Room styling'] },
+    { src: '../assets/images/room-pic/room-pic-4.png', title: 'Soft Weekend', tags: ['Room styling'] },
+    { src: '../assets/images/room-pic/room-pic-5.png', title: 'Little Details', tags: ['Room styling'] },
+    { src: '../assets/images/room-pic/room-pic-6.png', title: 'At Home', tags: ['Room styling'] },
+    { src: '../assets/images/hero-posters/round-day-mono.png', title: '동그란 하루 · Mono', tags: ['Crayon & Mini'] },
+    { src: '../assets/images/hero-posters/warm-winter.png', title: '따뜻한 겨울', tags: ['Crayon & Mini'] },
+    { src: '../assets/images/hero-posters/little-big-cat.png', title: '작지만 커다란 고양이', tags: ['Crayon & Mini'] }
+  ],
+
+  /* ② [이미지 교체] 로고 ─ 경로를 넣으면 텍스트 대신 로고 이미지가 나옵니다 */
+  brand: { logo: '', name: 'GET COZY.' },
+
+  /* ⑤ [색 교체] 브랜드 색 ─────────────────────────────────────── */
+  colors: {
+    background: '#ffffff',
+    ink:        '#222222',
+    accents:    ['#d9b8b5', '#e5e0de', '#f3e9e8', '#c88f8a'],
+    placeholder:['#f3e9e8', '#e5d6d4', '#eadbd9', '#d9b8b5'],
+    cardEdge:   '#9c454b'
+  },
+
+  /* ⑥ [움직임 조절] 필요할 때만 ─────────────────────────────────── */
+  motion: {
+    count: 28,          // 데스크톱 카드 수
+    countMobile: 14,    // 모바일 카드 수
+    cardHeight: 42,     // 카드 크기
+    radius: 140,        // 링/구 반지름
+    formationMs: 8000,  // 대형 하나 유지 시간
+    morphEase: 0.03,    // 대형 전환 속도 (클수록 빠름)
+    drift: 5,           // 둥실 떠다니는 정도
+    hoverLift: 32,      // 마우스 올린 카드가 다가오는 거리
+    parallax: 0.35,     // 마우스에 따른 시점 이동 정도
+    cameraDistance: 440
+  },
+
+};
+/* ════════════════════ 설정 끝 — 아래는 수정할 필요 없음 ════════════════════ */
+</script>
+
+<script>
+{
+const C = window.HERO_CONFIG;
+const hero = document.getElementById('hero');
+const stage = document.getElementById('stage');
+const tag = document.getElementById('tag');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const small = innerWidth < 768;
+const pal = C.colors.accents;
+const pick = () => pal[Math.floor(Math.random() * pal.length)];
+let onScreen = true;
+
+document.documentElement.style.setProperty('--bg', C.colors.background);
+document.documentElement.style.setProperty('--ink', C.colors.ink);
+document.documentElement.style.setProperty('--accent', pal[0]);
+
+/* ── 3D 월드 ─────────────────────────────────────────────── */
+let world = null;
+try { world = window.THREE ? makeWorld() : null; } catch (e) { world = null; }
+if (!world) hero.classList.add('no-webgl');
+
+function makeWorld() {
+  const T = THREE, M = C.motion;
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  stage.appendChild(renderer.domElement);
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(42, 1, 1, 6000);
+  const R = M.radius, _p = new T.Vector3(), _e = new T.Euler(), dummy = new T.Object3D();
+
+  /* 카드 */
+  const n = small ? M.countMobile : M.count;
+  const boxGeo = new T.BoxGeometry(1, 1, 1), edgeGeo = new T.EdgesGeometry(boxGeo);
+  const sideMat = new T.MeshBasicMaterial({ color: C.colors.cardEdge });
+  const cards = [];
+  function placeholder(k, info) {
+    const cv = document.createElement('canvas'), ratio = info.ratio || 0.75;
+    cv.width = 480; cv.height = Math.round(480 / ratio);
+    const g = cv.getContext('2d'), w = cv.width, h = cv.height;
+    g.fillStyle = C.colors.placeholder[k % C.colors.placeholder.length]; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(236,235,230,.14)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(w, h); g.moveTo(w, 0); g.lineTo(0, h); g.stroke();
+    g.fillStyle = C.colors.ink;
+    g.font = '700 40px "Noto Sans KR", sans-serif'; g.fillText(info.title || 'Project', 32, 72);
+    g.font = '400 24px "Noto Sans KR", sans-serif'; g.globalAlpha = .7;
+    g.fillText('이미지 ' + ((k % C.images.length) + 1) + ' · 교체 영역', 32, h - 40);
+    const t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; return t;
+  }
+  function sizeCard(m) {
+    const u = m.userData, a = Math.min(1.9, Math.max(0.5, u.aspect));
+    u.size.set(M.cardHeight * a, M.cardHeight, 2.5);
+  }
+  for (let k = 0; k < n; k++) {
+    const info = C.images[k % C.images.length] || {};
+    const front = new T.MeshBasicMaterial({ map: placeholder(k, info) });
+    const back = new T.MeshBasicMaterial({ color: C.colors.cardEdge });
+    const m = new T.Mesh(boxGeo, [sideMat, sideMat, sideMat, sideMat, front, back]);
+    const edge = new T.LineSegments(edgeGeo, new T.LineBasicMaterial({ color: pick(), transparent: true, opacity: 0 }));
+    edge.scale.setScalar(1.03); m.add(edge);
+    m.userData = { k, info, front, edge, aspect: info.ratio || 0.75, size: new T.Vector3(),
+      base: new T.Vector3().randomDirection().multiplyScalar(R * 3), target: new T.Vector3(),
+      tq: new T.Quaternion(), phase: Math.random() * Math.PI * 2, lift: 0, colors: [pick(), pick(), pick()] };
+    sizeCard(m); m.scale.copy(m.userData.size);
+    scene.add(m); cards.push(m);
+  }
+
+  /* 이미지 로딩 (같은 경로는 한 번만) */
+  const cache = new Map();
+  function loadImg(src) {
+    if (!cache.has(src)) cache.set(src, new Promise((ok, no) => {
+      const im = new Image();
+      if (!/^(blob|data):/.test(src)) im.crossOrigin = 'anonymous';
+      im.onload = () => ok(im); im.onerror = no; im.src = src;
+    }));
+    return cache.get(src);
+  }
+  function applyImage(m, src) {
+    if (!src) return;
+    loadImg(src).then(im => {
+      const t = new T.Texture(im);
+      t.encoding = T.sRGBEncoding; t.minFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true;
+      const u = m.userData, old = u.front.map;
+      u.front.map = t; u.front.needsUpdate = true; old && old.dispose();
+      u.aspect = im.naturalWidth / im.naturalHeight; sizeCard(m);
+    }).catch(() => {});                   // 실패하면 자리표시 카드 유지
+  }
+  cards.forEach(m => applyImage(m, m.userData.info.src));
+
+  /* 대형(배열) */
+  const ringA = { tilt: new T.Quaternion(), spin: 0 }, ringB = { tilt: new T.Quaternion(), spin: 0 };
+  function face(u, pos, roll) {
+    dummy.position.copy(pos); dummy.rotation.set(0, 0, 0);
+    dummy.lookAt(pos.x * 2, pos.y * 2 + 0.001, pos.z * 2);   // 앞면이 바깥을 보도록
+    if (roll) dummy.rotateZ(roll);
+    u.tq.copy(dummy.quaternion); u.target.copy(pos);
+  }
+  const layouts = {
+    rings() {
+      let a = 0, b = 0; const na = Math.ceil(n / 2), nb = Math.floor(n / 2);
+      cards.forEach((m, k) => {
+        const onA = k % 2 === 0, ring = onA ? ringA : ringB, rad = R * (onA ? 1 : 1.18);
+        const ang = (onA ? a++ : b++) / (onA ? na : nb) * Math.PI * 2 + ring.spin;
+        face(m.userData, _p.set(Math.cos(ang) * rad, 0, Math.sin(ang) * rad).applyQuaternion(ring.tilt));
+      });
+    },
+    sphere() {
+      cards.forEach((m, k) => {
+        const y = 1 - (k + 0.5) / n * 2, r = Math.sqrt(1 - y * y), th = k * 2.39996;
+        face(m.userData, _p.set(Math.cos(th) * r, y, Math.sin(th) * r).multiplyScalar(R * 1.15));
+      });
+    },
+    helix() {
+      cards.forEach((m, k) => {
+        const ang = k * 0.62, y = (k / (n - 1) - 0.5) * R * 2.1;
+        face(m.userData, _p.set(Math.cos(ang) * R * 0.9, y, Math.sin(ang) * R * 0.9));
+      });
+    },
+    cloud() {
+      cards.forEach(m => {
+        _p.randomDirection().multiplyScalar(R * (0.6 + Math.random() * 0.85));
+        face(m.userData, _p, (Math.random() - 0.5) * 0.8);
+      });
+    }
+  };
+  const order = ['rings', 'sphere', 'rings', 'helix', 'cloud'];
+  let formPtr = 0, formation = 'rings', nextFormAt = 0, pulseAt = -1e9;
+
+  /* 다이어그램: 어안 그리드, 궤도선, 십자 마크 */
+  const diagram = new T.Group(); scene.add(diagram);
+  const inks = [];
+  const lineMat = (color, op) => { const mat = new T.LineBasicMaterial({ color, transparent: true, opacity: op, depthWrite: false }); inks.push({ mat, base: op }); return mat; };
+  const circle = (r, seg = 128) => { const pts = []; for (let i = 0; i <= seg; i++) { const a = i / seg * Math.PI * 2; pts.push(new T.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r)); } return new T.BufferGeometry().setFromPoints(pts); };
+  (() => {                                                    // 카메라를 감싸는 큰 구 = 어안 그리드
+    const r = 1400, grid = new T.Group(), mat = lineMat(C.colors.ink, 0.06);
+    for (let i = 1; i < 14; i++) { const phi = i / 14 * Math.PI, l = new T.Line(circle(r * Math.sin(phi)), mat); l.position.y = r * Math.cos(phi); grid.add(l); }
+    for (let j = 0; j < 24; j++) { const l = new T.Line(circle(r), mat); l.rotation.set(Math.PI / 2, 0, j / 24 * Math.PI); grid.add(l); }
+    diagram.add(grid);
+  })();
+  const orbitA = new T.Line(circle(R), lineMat(pick(), 0.55));
+  const orbitB = new T.Line(circle(R * 1.18), lineMat(pick(), 0.55));
+  diagram.add(orbitA, orbitB);
+  const orbitInks = [orbitA.material, orbitB.material];
+  const fliers = [];
+  for (let i = 0; i < 5; i++) {
+    const f = new T.Line(circle(R * (1.4 + Math.random() * 1.2)), lineMat(pick(), 0.28));
+    f.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+    f.userData = { axis: new T.Vector3().randomDirection(), spin: (Math.random() - 0.5) * 0.004 };
+    diagram.add(f); fliers.push(f);
+  }
+  (() => {                                                    // 중심의 세 축
+    const pts = [], L = 46;
+    [[L, 0, 0], [0, L, 0], [0, 0, L]].forEach(v => pts.push(new T.Vector3(-v[0], -v[1], -v[2]), new T.Vector3(...v)));
+    diagram.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), lineMat(C.colors.ink, 0.35)));
+  })();
+  const crosses = [];
+  for (let i = 0; i < 36; i++) {
+    const s = 6, geo = new T.BufferGeometry().setFromPoints([new T.Vector3(-s, 0, 0), new T.Vector3(s, 0, 0), new T.Vector3(0, -s, 0), new T.Vector3(0, s, 0)]);
+    const c = new T.LineSegments(geo, new T.LineBasicMaterial({ color: C.colors.ink, transparent: true, opacity: 0.3, depthWrite: false }));
+    c.position.randomDirection().multiplyScalar(280 + Math.random() * 520); c.userData.phase = Math.random() * 6.28;
+    diagram.add(c); crosses.push(c);
+  }
+  function recolor() {
+    orbitInks.forEach(mat => mat.color.set(pick()));
+    fliers.forEach(f => f.material.color.set(pick()));
+    cards.forEach(m => { const u = m.userData; u.edge.material.color.set(pick()); u.colors = [pick(), pick(), pick()]; });
+  }
+  function setFormation(name) {
+    formation = name;
+    if (name !== 'rings') layouts[name]();
+    pulseAt = performance.now(); recolor();
+  }
+
+  /* 마우스: 시점 이동 + 카드 띄우기 + 따라다니는 태그 */
+  const mouse = new T.Vector2(0.5, 0.5), targetMouse = new T.Vector2(0.5, 0.5);
+  const ndc = new T.Vector2(), ray = new T.Raycaster();
+  let pointerIn = false, overUi = false, hovered = null, lastPick = 0, cx = 0, cy = 0;
+  const placeTag = () => { tag.style.transform = `translate3d(${cx + 18}px,${cy + 18}px,0)`; };
+  function showTag(m) {
+    if (!m) { tag.classList.remove('on'); return; }
+    const u = m.userData, labels = (u.info.tags || []).concat([u.info.title || '', u.info.year || '']).filter(Boolean);
+    tag.replaceChildren(...labels.map((txt, i) => {
+      const s = document.createElement('span');
+      s.textContent = txt; s.style.background = u.colors[i % u.colors.length];
+      if (txt === u.info.title) s.className = 't';
+      return s;
+    }));
+    tag.classList.add('on'); placeTag();
+  }
+  addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    cx = e.clientX; cy = e.clientY;
+    targetMouse.set((cx - r.left) / r.width, 1 - (cy - r.top) / r.height);
+    pointerIn = finePointer && e.pointerType === 'mouse' && cy >= r.top && cy <= r.bottom;
+    overUi = !!e.target.closest?.('a, button, .nav, .copy, .demo');
+    ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    if (hovered) placeTag();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { pointerIn = false; });
+  const meshes = cards;
+  function pickCard(now) {
+    if (now - lastPick < 50) return;                          // 레이캐스트는 50ms에 한 번
+    lastPick = now;
+    let next = null;
+    if (pointerIn && !overUi) { ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(meshes, false)[0]; if (hit) next = hit.object; }
+    if (next !== hovered) { hovered = next; showTag(hovered); stage.style.cursor = hovered ? 'pointer' : ''; }
+  }
+
+  /* 매 프레임 */
+  let orbitAngle = 0.6, running = false, last = performance.now();
+  function frame(now) {
+    if (!onScreen || document.hidden) { running = false; return; }
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000) * 60; last = now;
+    const s = now / 1000;
+
+    if (!reduce && now >= nextFormAt) { setFormation(order[formPtr++ % order.length]); nextFormAt = now + M.formationMs; }
+    if (!reduce) { ringA.spin += 0.0022 * dt; ringB.spin -= 0.0016 * dt; }
+    ringA.tilt.setFromEuler(_e.set(0.55 + 0.12 * Math.sin(s * 0.3), s * 0.07, 0.3));
+    ringB.tilt.setFromEuler(_e.set(-0.45, -s * 0.05, -0.7 + 0.1 * Math.cos(s * 0.25)));
+    if (formation === 'rings') layouts.rings();
+
+    pickCard(now);
+    const ease = reduce ? 1 : M.morphEase, drift = reduce ? 0 : M.drift;
+    cards.forEach(m => {
+      const u = m.userData, ph = u.phase;
+      u.base.lerp(u.target, ease);
+      m.quaternion.slerp(u.tq, Math.min(1, ease * 1.6));
+      u.lift += ((m === hovered ? 1 : 0) - u.lift) * 0.12;
+      m.position.set(u.base.x + Math.sin(s * 0.7 + ph) * drift, u.base.y + Math.sin(s * 1.1 + ph * 1.7) * drift, u.base.z + Math.cos(s * 0.6 + ph) * drift);
+      if (u.lift > 0.001) m.position.add(_p.copy(camera.position).sub(m.position).normalize().multiplyScalar(M.hoverLift * u.lift));
+      m.scale.copy(u.size).multiplyScalar(1 + 0.12 * u.lift);
+      u.edge.material.opacity = u.lift * 0.95;
+    });
+
+    orbitA.quaternion.copy(ringA.tilt); orbitB.quaternion.copy(ringB.tilt);
+    if (!reduce) fliers.forEach(f => f.rotateOnAxis(f.userData.axis, f.userData.spin * dt));
+    const p = reduce ? 0 : Math.max(0, 1 - (now - pulseAt) / 1400), pulse = p * p;
+    inks.forEach(it => { it.mat.opacity = Math.min(1, it.base * (1 + pulse * 1.6)); });
+    if (formation !== 'rings') orbitInks.forEach(mat => { mat.opacity *= 0.25; });
+    crosses.forEach(c => { c.material.opacity = reduce ? 0.3 : 0.1 + 0.4 * Math.max(0, Math.sin(s * 1.3 + c.userData.phase)); });
+
+    if (!reduce) orbitAngle += 0.0009 * dt;
+    mouse.lerp(targetMouse, 0.08);
+    const fit = camera.aspect < 1 ? 1.35 / Math.sqrt(camera.aspect) : 1;
+    const dist = M.cameraDistance * fit, az = orbitAngle + (mouse.x - 0.5) * M.parallax;
+    camera.position.set(Math.cos(az) * dist, dist * (0.18 + (mouse.y - 0.5) * 0.25), Math.sin(az) * dist);
+    const phone = innerWidth < 600;
+    camera.lookAt(phone ? 0 : -100, phone ? -90 : 0, 0); // 모바일 카드 무리는 카피 위, 데스크톱은 오른쪽에 배치
+    renderer.render(scene, camera);
+  }
+  function resize() {
+    const w = hero.clientWidth, h = hero.clientHeight;
+    camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
+  }
+  addEventListener('resize', resize); resize();
+  layouts.rings(); cards.forEach(m => { const u = m.userData; if (reduce) u.base.copy(u.target); });
+
+  return {
+    wake() { if (running || !onScreen || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(frame); },
+    replace(urls) { cards.forEach((m, k) => applyImage(m, urls[k % urls.length])); }
+  };
+}
+
+/* 화면 밖이거나 탭이 숨겨지면 멈춤 */
+const wake = () => { world && world.wake(); };
+new IntersectionObserver(e => { onScreen = e[0].isIntersecting; wake(); }).observe(hero);
+document.addEventListener('visibilitychange', wake);
+wake();
+
+}
+</script>
+</body>
+</html>
