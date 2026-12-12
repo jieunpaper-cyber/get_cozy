@@ -244,6 +244,7 @@
 
   /* 드롭다운 메뉴 패널 (기본은 숨김) */
   .gnb {
+<<<<<<< HEAD
     display: block;
     position: fixed;
     inset: var(--header-height) 0 0;
@@ -300,6 +301,31 @@
 
   .gnb__link:hover {
     color: var(--text-accent);
+=======
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    background-color: var(--bg-soft);
+    border-bottom: 1px solid var(--border-neutral);
+  }
+
+  .header.is-open .gnb {
+    display: block;
+  }
+
+  .gnb__list {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-8) var(--container-gutter) var(--space-16);
+  }
+
+  .gnb__link {
+    padding-block: var(--space-12);
+    border-bottom: 1px solid var(--border-default);
+>>>>>>> c6062577dd88e2ca2f1cb8a8ca4dcab973a7f7a3
   }
 
   .gnb__list li:last-child .gnb__link {

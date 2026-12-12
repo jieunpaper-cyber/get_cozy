@@ -36,6 +36,7 @@ function initMobileMenu() {
     setMenu(!header.classList.contains("is-open"));
   });
 
+<<<<<<< HEAD
   var menuPanel = document.querySelector(".gnb");
   if (menuPanel) {
     menuPanel.addEventListener("click", function (event) {
@@ -43,6 +44,8 @@ function initMobileMenu() {
     });
   }
 
+=======
+>>>>>>> c6062577dd88e2ca2f1cb8a8ca4dcab973a7f7a3
   // 메뉴 안의 링크를 누르면 자동으로 닫기
   menuLinks.forEach(function (link) {
     link.addEventListener("click", function () {
