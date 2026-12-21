@@ -1,0 +1,302 @@
+/* =========================================================
+   variables.css
+   ---------------------------------------------------------
+   Figma Variables(디자인 토큰)를 CSS 변수로 옮겨 둔 파일입니다.
+   - :root            → Desktop 모드 (기준 1920px)
+   - @media ≤1199px   → Tablet 모드 (기준 768px)
+   - @media ≤767px    → Mobile 모드 (기준 390px)
+
+   ✏️ 수정 방법
+   색상·글자 크기·간격을 바꾸고 싶다면 HTML이나 다른 CSS를
+   건드리지 말고 이 파일의 값만 바꾸면 사이트 전체에 반영됩니다.
+
+   ※ CSS 변수 이름은 숫자로 시작할 수 없어서
+     Figma의 "--4, --8 …" 간격 변수는 "--space-4, --space-8 …"로,
+     "--font-카테고리"는 "--font-category"로 이름만 바꿨습니다.
+     (값은 Figma와 동일합니다.)
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   01. COLORS  (세 가지 모드 모두 값이 같아서 한 번만 선언)
+   --------------------------------------------------------- */
+:root {
+  /* Base : 원본 팔레트 */
+  --base-background: #f8f7f4;
+  --base-black: #222222;
+  --base-border: #e5e0de;
+  --base-burgundy: #9c454b;
+  --base-dark-wine: #3e2028;
+  --base-deep-burgundy: #722d38;
+  --base-light-red: #f3e9e8;
+  --base-soft-red: #d9b8b5;
+  --base-white: #ffffff;
+
+  /* Accent : 강조 색 */
+  --accent-default: #9c454b;
+  --accent-soft: #f3e9e8;
+  --accent-strong: #722d38;
+
+  /* Background : 배경 색 */
+  --bg-base: #f8f7f4;
+  --bg-brand: #9c454b;
+  --bg-inverse: #3e2028;
+  --bg-soft: #f3e9e8;
+  --bg-surface: #ffffff;
+
+  /* Border : 테두리 색 */
+  --border-brand: #9c454b;
+  --border-default: #e5e0de;
+  --border-strong: #d9b8b5;
+  /* 헤더 하단선·메인 배너 이미지 테두리에 쓰인 회색 (디자인 시안에서 추출) */
+  --border-neutral: #c7c7c7;
+
+  /* Primary : 버튼 상태별 색 */
+  --primary-default: #9c454b;
+  --primary-hover: #722d38;
+  --primary-active: #3e2028;
+  --primary-disabled: #d9b8b5;
+
+  /* Text : 글자 색 */
+  --text-primary: #222222;
+  --text-secondary: #222222a6; /* 65% 투명도 */
+  --text-tertiary: #22222273; /* 45% 투명도 */
+  --text-accent: #9c454b;
+  --text-inverse: #ffffff;
+}
+
+/* ---------------------------------------------------------
+   03. FONT-FAMILY
+   - M PLUS U   : 영문 로고·제목·상품명
+   - Noto Sans KR : 한글 본문
+   --------------------------------------------------------- */
+:root {
+  --m-plus-u: "M PLUS U";
+  --noto-sans-kr: "Noto Sans KR";
+
+  /* 실제 사용 시에는 대체 글꼴까지 묶어서 사용합니다 */
+  --font-en: var(--m-plus-u), var(--noto-sans-kr), sans-serif;
+  --font-ko: var(--noto-sans-kr), sans-serif;
+}
+
+/* =========================================================
+   DESKTOP 모드 (기본값)
+   ========================================================= */
+:root {
+  /* 02. TYPOGRAPHY */
+  --font-body-too-sm: 0.75rem; /* 12px */
+  --font-label: 0.75rem; /* 12px */
+  --font-body-sm: 0.875rem; /* 14px */
+  --font-button: 0.875rem; /* 14px */
+  --font-caption: 0.875rem; /* 14px */
+  --font-price: 0.875rem; /* 14px */
+  --font-body: 1rem; /* 16px */
+  --font-button-lg: 1rem; /* 16px */
+  --font-category: 1.125rem; /* 18px (Figma: --font-카테고리) */
+  --font-body-lg: 1.25rem; /* 20px */
+  --font-h4: 1.5rem; /* 24px */
+  --font-product-title: 1.5rem; /* 24px */
+  --font-h3: 1.75rem; /* 28px */
+  --font-h2: 2.25rem; /* 36px */
+  --font-header-logo: 2.75rem; /* 44px */
+  --font-h1: 3rem; /* 48px */
+  --font-brand: 3rem; /* 48px */
+  --font-display: 4rem; /* 64px */
+
+  /* 하단 흐르는 띠(마키) 글자 크기 – 시안 측정값 */
+  --font-marquee: 3rem;
+
+  /* 04. SPACING (Figma --4 ~ --120) */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-56: 3.5rem;
+  --space-64: 4rem;
+  --space-80: 5rem;
+  --space-96: 6rem;
+  --space-120: 7.5rem;
+
+  /* Radius */
+  --radius-none: 0rem;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 62.4375rem;
+
+  /* 05. LAYOUT */
+  --container-width: 80rem; /* 1280px */
+  --container-1440-width: 90rem; /* 1440px : 실제 콘텐츠 폭 */
+  --gap-xs: 0.25rem;
+  --gap-sm: 0.5rem;
+  --gap-md: 1rem;
+  --gap-lg: 1.5rem;
+  --gap-xl: 2rem;
+  --gap-2xl: 3rem;
+  --gap-3xl: 4rem;
+  --gap-4xl: 5rem;
+  --margin-side: 20rem;
+  --padding-side: 15rem; /* 1920px 화면 기준 좌우 여백 */
+  --screen-width: 120rem; /* 1920px */
+  --section-spacing: 7.5rem;
+
+  /* 화면이 1920px보다 좁을 때 콘텐츠가 화면 끝에 붙지 않게 하는 최소 여백 */
+  --container-gutter: 2rem;
+
+  /* 헤더 높이 (모바일 메뉴 위치 계산용) */
+  --header-height: 6.4375rem; /* 103px */
+
+  /* 06. ICON */
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --icon-xl: 2rem;
+  --icon-touch: 2.75rem;
+}
+
+/* =========================================================
+   TABLET 모드 (768px ~ 1199px)
+   ========================================================= */
+@media (max-width: 1199px) {
+  :root {
+    /* 02. TYPOGRAPHY */
+    --font-body-too-sm: 0.75rem;
+    --font-label: 0.75rem;
+    --font-caption: 0.8125rem;
+    --font-body-sm: 0.875rem;
+    --font-button: 0.875rem;
+    --font-price: 0.875rem;
+    --font-body: 1rem;
+    --font-button-lg: 1rem;
+    --font-body-lg: 1.125rem;
+    --font-category: 1.125rem;
+    --font-h4: 1.375rem;
+    --font-product-title: 1.375rem;
+    --font-h3: 1.5rem;
+    --font-h2: 2rem;
+    --font-header-logo: 2.25rem;
+    --font-h1: 2.5rem;
+    --font-brand: 2.5rem;
+    --font-display: 3.25rem;
+    --font-marquee: 2.25rem;
+
+    /* 04. SPACING */
+    --space-4: 0.25rem;
+    --space-8: 0.5rem;
+    --space-12: 0.75rem;
+    --space-16: 1rem;
+    --space-20: 1.25rem;
+    --space-24: 1.25rem;
+    --space-32: 1.5rem;
+    --space-40: 2rem;
+    --space-48: 2.5rem;
+    --space-56: 3.25rem;
+    --space-64: 3.5rem;
+    --space-80: 4rem;
+    --space-96: 5rem;
+    --space-120: 6rem;
+
+    /* 05. LAYOUT */
+    --container-1440-width: 44rem; /* 704px */
+    --container-width: 44rem;
+    --gap-xs: 0.25rem;
+    --gap-sm: 0.5rem;
+    --gap-md: 1rem;
+    --gap-lg: 1.25rem;
+    --gap-xl: 1.5rem;
+    --gap-2xl: 2rem;
+    --gap-3xl: 3rem;
+    --gap-4xl: 4rem;
+    --margin-side: 2rem;
+    --padding-side: 2rem;
+    --screen-width: 48rem;
+    --section-spacing: 5rem;
+
+    /* 태블릿은 화면 폭에 맞춰 늘어나고, 좌우 여백은 padding-side(32px) */
+    --container-gutter: var(--padding-side);
+    --header-height: 6.4375rem;
+
+    /* 06. ICON */
+    --icon-sm: 1rem;
+    --icon-md: 1.25rem;
+    --icon-lg: 1.5rem;
+    --icon-xl: 1.625rem;
+    --icon-touch: 2.75rem;
+  }
+}
+
+/* =========================================================
+   MOBILE 모드 (~ 767px)
+   ========================================================= */
+@media (max-width: 767px) {
+  :root {
+    /* 02. TYPOGRAPHY */
+    --font-body-too-sm: 0.6875rem;
+    --font-label: 0.6875rem;
+    --font-caption: 0.75rem;
+    --font-body-sm: 0.8125rem;
+    --font-button: 0.8125rem;
+    --font-price: 0.8125rem;
+    --font-body: 0.875rem;
+    --font-button-lg: 0.875rem;
+    --font-body-lg: 1.125rem;
+    --font-category: 1.125rem;
+    --font-h3: 1.25rem;
+    --font-h4: 1.25rem;
+    --font-product-title: 1.25rem;
+    --font-header-logo: 1.5rem;
+    --font-h2: 1.75rem;
+    --font-h1: 2rem;
+    --font-brand: 2rem;
+    --font-display: 2.25rem;
+    --font-marquee: 1.625rem;
+
+    /* 04. SPACING */
+    --space-4: 0.25rem;
+    --space-8: 0.5rem;
+    --space-12: 0.75rem;
+    --space-16: 1rem;
+    --space-20: 1.25rem;
+    --space-24: 1.25rem;
+    --space-32: 1.5rem;
+    --space-40: 2rem;
+    --space-48: 2rem;
+    --space-64: 2.5rem;
+    --space-56: 3rem;
+    --space-80: 3rem;
+    --space-96: 3.5rem;
+    --space-120: 4rem;
+
+    /* 05. LAYOUT */
+    --container-1440-width: 22.375rem; /* 358px */
+    --container-width: 22.375rem;
+    --gap-xs: 0.25rem;
+    --gap-sm: 0.5rem;
+    --gap-md: 0.75rem;
+    --gap-lg: 1rem;
+    --gap-xl: 1.25rem;
+    --gap-2xl: 1.5rem;
+    --gap-3xl: 2rem;
+    --gap-4xl: 2.5rem;
+    --margin-side: 1rem;
+    --padding-side: 1rem;
+    --screen-width: 24.375rem;
+    --section-spacing: 3rem;
+
+    --container-gutter: var(--padding-side);
+    --header-height: 4rem; /* 64px */
+
+    /* 06. ICON */
+    --icon-sm: 1rem;
+    --icon-md: 1.125rem;
+    --icon-xl: 1.25rem;
+    --icon-lg: 1.5rem;
+    --icon-touch: 3rem;
+  }
+}
